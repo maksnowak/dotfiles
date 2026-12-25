@@ -1,7 +1,11 @@
 " Indentation
+filetype plugin indent on
 set autoindent
 set shiftround
 set shiftwidth=4
+set tabstop=4
+set softtabstop=4
+set expandtab
 
 " Searching
 set hlsearch
@@ -14,6 +18,12 @@ set encoding=utf-8
 set linebreak
 syntax enable
 
+" Colours
+set notermguicolors
+highlight Normal ctermbg=NONE ctermfg=NONE
+highlight NonText ctermbg=NONE
+highlight EndOfBuffer ctermbg=NONE
+
 " User interface
 set laststatus=2
 set ruler
@@ -21,8 +31,17 @@ set number
 set relativenumber
 set mouse=a
 set title
+set showcmd
+set wildmenu
+set scrolloff=5
 
-" Miscellaneous
+" Windows and buffers
+set splitbelow
+set splitright
+set hidden
+set autoread
+
+" Editing
 set backspace=indent,eol,start
-set formatoptions+=j	" Delete comments when joining lines
+set formatoptions+=j
 set history=1000

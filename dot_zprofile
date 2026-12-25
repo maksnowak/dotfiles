@@ -1,0 +1,21 @@
+typeset -U path
+
+# Editors
+export EDITOR="vim"
+export VISUAL="$EDITOR"
+
+# Homebrew
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# Local binaries (uv)
+[[ -r "$HOME/.local/bin/env" ]] && source "$HOME/.local/bin/env"
+
+# LM Studio
+[[ -d "$HOME/.lmstudio/bin" ]] &&
+    path+=("$HOME/.lmstudio/bin")
+
+# JetBrains Toolbox
+[[ -d "$HOME/Library/Application Support/JetBrains/Toolbox/scripts" ]] &&
+    path+=("$HOME/Library/Application Support/JetBrains/Toolbox/scripts")

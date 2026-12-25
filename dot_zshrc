@@ -1,18 +1,75 @@
-. "$HOME/.local/bin/env"
-fpath+=("$(brew --prefix)/share/zsh/site-functions")
-autoload -U promptinit; promptinit
+typeset -U path fpath
+
+# History
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_IGNORE_SPACE
+setopt SHARE_HISTORY
+
+# Shell behaviour
+setopt INTERACTIVE_COMMENTS
+
+# Homebrew
+if command -v brew >/dev/null 2>&1; then
+    BREW_PREFIX="${HOMEBREW_PREFIX:-$(brew --prefix)}"
+    fpath=("$BREW_PREFIX/share/zsh/site-functions" "${fpath[@]}")
+fi
+
+# Completions
+[[ -d "$HOME/.docker/completions" ]] &&
+    fpath=("$HOME/.docker/completions" "${fpath[@]}")
+
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Prompt
+autoload -Uz promptinit
+promptinit
+
+PURE_PROMPT_SYMBOL='λ'
+
+zstyle ':prompt:pure:git:dirty' detailed yes
+zstyle ':prompt:pure:path:separator' dim yes
+zstyle ':prompt:pure:git:stash' show yes
+
 prompt pure
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/maks/.lmstudio/bin"
-# End of LM Studio CLI section
+# Aliases
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+alias reload='exec zsh -l'
 
-alias ll="ls -l"
-alias la="ls -la"
-alias cdd="cd ~/Developer"
+# Navigation
+alias ..='cd ..'
+alias ...='cd ../..'
 
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source <(fzf --zsh)
+# Files
+alias ll='ls -lh'
+alias la='ls -lah'
+alias lt='tree -L 2'
+
+# Git
+alias gs='git status -sb'
+alias gd='git diff'
+alias gl='git log --oneline --graph --all'
+
+# Integrations
+[[ -r "$HOME/.iterm2_shell_integration.zsh" ]] &&
+    source "$HOME/.iterm2_shell_integration.zsh"
+
+command -v fzf >/dev/null 2>&1 && source <(fzf --zsh)
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+
+# Plugins
+if [[ -n "$BREW_PREFIX" ]]; then
+    [[ -r "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+        source "$BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+    [[ -r "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+        source "$BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
