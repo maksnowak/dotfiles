@@ -37,8 +37,11 @@ PURE_PROMPT_SYMBOL='λ'
 zstyle ':prompt:pure:git:dirty' detailed yes
 zstyle ':prompt:pure:path:separator' dim yes
 zstyle ':prompt:pure:git:stash' show yes
+zstyle ':prompt:pure:environment:node_version' show yes
 
 prompt pure
+
+RPROMPT='%(?..%F{red}exit %?%f)'
 
 # Aliases
 
